@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡ALERTA DE SEGURIDAD ANDROID!</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 20px;
+            font-size: 15px;
+            overflow-y: auto;
+            line-height: 1.5;
+            user-select: none;
+        }
+        .critico {
+            background-color: #ff0000;
+            color: white;
+            font-weight: bold;
+            padding: 10px;
+            text-align: center;
+            font-size: 18px;
+            animation: parpadeo 0.8s infinite;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .error { color: #ff3333; font-weight: bold; }
+        .warn { color: #ffff00; }
+        .success { color: #33ff33; }
+        #meme { display: none; text-align: center; margin-top: 50px; }
+        img { width: 85%; max-width: 320px; border-radius: 15px; border: 3px solid #00ff00; }
+
+        @keyframes parpadeo {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cuadro parpadeante de Advertencia Crítica -->
+    <div class="critico" id="banner-alerta">
+        ⚠️ ¡SISTEMA ANDROID COMPROMETIDO! ⚠️
+    </div>
+
+    <div id="console">
+        <p>> [INFO] Esperando confirmación del usuario para depuración...</p>
+    </div>
+
+    <div id="meme">
+        <h1 style="color: white; font-size: 28px;">¡TE ENGAÑÉ, MONTRO! 🤪🕺</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWp0Z29pZ3M2ZzZtc29pYmd2b3ptY3dwYm10bXN5cmI5OHYwZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CYU3D3bQnlLIk/giphy.gif" alt="Meme">
+        <p style="color: #ffff00; margin-top: 25px; font-size: 18px; font-weight: bold;">
+            Tranquilo bobby, tu teléfono está nítido. <br>¡Es solo una página web! Cierra la pestaña. 😂
+        </p>
+    </div>
+
+    <script>
+        const consoleDiv = document.getElementById('console');
+        const memeDiv = document.getElementById('meme');
+        const bannerAlerta = document.getElementById('banner-alerta');
+        
+        const lineas = [
+            "> [OK] Acceso root concedido por el navegador.",
+            "> [WARN] Descargando base de datos: /storage/emulated/0/DCIM/...",
+            "> [INFO] Extrayendo fotos íntimas y personales... [Enviando a la nube]",
+            "> [WARN] Accediendo a WhatsApp de manera remota...",
+            "> Encontrado: com.whatsapp/databases/msgstore.db.crypt14",
+            "> [WARN] Clonando chats privados (Progreso: 10%... 55%... 100%)",
+            "> [SUCCESS] Chats de WhatsApp descargados con éxito.",
+            "> [INFO] Escaneando contraseñas guardadas en Google Chrome...",
+            "> [ERROR] ¡AMENAZA DE SEGURIDAD DETECTADA POR EL PROCESADOR!",
+            "> El usuario intentó salir. Bloqueando pantalla táctil...",
+            "> Ejecutando formateo forzado del sistema para borrar rastros...",
+            "> Desmontando partición del sistema: /system...",
+            "> Desmontando memoria interna: /sdcard...",
+            "> Eliminando carpetas del sistema operativo...",
+            "> Eliminando: Instagram.apk... [Eliminado]",
+            "> Eliminando: TikTok.apk... [Eliminado]",
+            "> Eliminando: WhatsApp.apk... [Eliminado]",
+            "> Borrando fotos de la galería... 15%... 45%... 85%... 100%",
+            "> [CRÍTICO] MEMORIA INTERNA FORMATEADA POR COMPLETO.",
+            "> [ERROR] EL TELÉFONO SE APAGARÁ PARA EVITAR SOBRECALENTAMIENTO...",
+            "> Apagando en 3...",
+            "> Apagando en 2...",
+            "> Apagando en 1..."
+        ];
+
+        let i = 0;
+
+        // ESTO SUCEDE APENAS ENTRAN A LA URL
+        window.onload = function() {
+            // Primera alerta falsa del sistema
+            alert("⚠️ Alerta del Sistema Android:\nSe ha detectado un virus troyano que está intentando vaciar tus cuentas bancarias y fotos. Dale a Aceptar para iniciar desinfección inmediata.");
+            
+            // Segunda alerta consecutiva para meter más presión
+            alert("❌ ¡PROCESO NO AUTORIZADO!\nEl virus ha bloqueado el botón de cancelar. Iniciando escaneo forzoso.");
+            
+            // Forzar vibración inicial si tocan para aceptar las alertas
+            if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+            
+            // Arranca el código largo
+            setTimeout(escribirLinea, 1000);
+        };
+
+        // Si intentan tocar la pantalla por el susto, el teléfono les vibra en la mano
+        document.body.addEventListener('click', () => {
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        });
+
+        function escribirLinea() {
+            if (i < lineas.length) {
+                let p = document.createElement('p');
+                
+                if(lineas[i].includes("[ERROR]") || lineas[i].includes("[CRÍTICO]")) {
+                    p.className = "error";
+                } else if(lineas[i].includes("[WARN]")) {
+                    p.className = "warn";
+                } else if(lineas[i].includes("[SUCCESS]")) {
+                    p.className = "success";
+                }
+                
+                p.innerHTML = lineas[i];
+                consoleDiv.appendChild(p);
+                
+                window.scrollTo(0, document.body.scrollHeight);
+                
+                // Vibración reactiva según lo que va pasando en pantalla
+                if (navigator.vibrate) {
+                    if (lineas[i].includes("[ERROR]") || lineas[i].includes("Eliminando")) {
+                        navigator.vibrate(200);
+                    } else if (lineas[i].includes("[CRÍTICO]")) {
+                        navigator.vibrate([500, 100, 500]);
+                    }
+                }
+                
+                i++;
+                
+                // Control del tiempo entre líneas
+                let tiempo = 1000;
+                if(lineas[i-1].includes("Borrando") || lineas[i-1].includes("Clonando")) {
+                    tiempo = 2000; // Pausa dramática mientras "borra" o "clona"
+                } else if (lineas[i-1].includes("Eliminando:")) {
+                    tiempo = 500;  // Borrado rápido y caótico
+                }
+                
+                setTimeout(escribirLinea, tiempo);
+            } else {
+                // Final del susto, revelamos el meme
+                setTimeout(() => {
+                    bannerAlerta.style.display = 'none';
+                    consoleDiv.style.display = 'none';
+                    memeDiv.style.display = 'block';
+                    document.body.style.backgroundColor = "#111"; // Cambia el fondo a algo menos oscuro
+                    if (navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 800]);
+                }, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
